@@ -1,16 +1,16 @@
 "use client";
 
-import { useSearchExperience } from "@/hooks";
-import { SearchBar } from "./SearchBar";
-import { FilterPanel } from "./FilterPanel";
-import { ResultsGrid } from "./ResultsGrid";
-import { Pagination } from "./Pagination";
 import { ResultsSkeleton, EmptyState, ErrorState } from "@/components/states";
+import { FilterPanel } from "../FilterPanel";
+import { Pagination } from "../Pagination";
+import { ResultsGrid } from "../ResultsGrid";
+import { SearchBar } from "../SearchBar";
+import { useSearchExperience } from "./useSearchExperience";
 
 export function SearchExperience(): React.ReactElement {
   const {
     state,
-    resultQuery,
+    effectiveState,
     data,
     isLoading,
     error,
@@ -40,7 +40,12 @@ export function SearchExperience(): React.ReactElement {
             <p className="text-sm text-gray-600">
               {totalItems.toLocaleString("en-GB")}{" "}
               {totalItems === 1 ? "product" : "products"}
-              {resultQuery && <> for “{resultQuery}”</>}
+              {effectiveState.q.trim() && (
+                <>
+                  {" "}
+                  for &quot;{effectiveState.q.trim()}&quot;
+                </>
+              )}
             </p>
           )}
 
@@ -49,7 +54,7 @@ export function SearchExperience(): React.ReactElement {
               role="alert"
               className="rounded-md border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700"
             >
-              Couldn’t refresh results: {error}
+              Couldn&apos;t refresh results: {error}
             </div>
           )}
 
@@ -58,7 +63,7 @@ export function SearchExperience(): React.ReactElement {
           ) : error && data === null ? (
             <ErrorState message={error} onRetry={() => patch({})} />
           ) : showEmpty ? (
-            <EmptyState query={resultQuery} onReset={reset} />
+            <EmptyState query={effectiveState.q} onReset={reset} />
           ) : data !== null ? (
             <div className={isLoading ? "opacity-60 transition-opacity" : undefined}>
               <ResultsGrid products={data.data} />

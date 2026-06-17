@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import type { Facets } from "@/lib/api";
 import type { SortOption, SearchState } from "@/lib/search";
+import { useFilterPanel } from "./useFilterPanel";
 
 // labels for the sort options
 const SORT_LABELS: Record<SortOption, string> = {
@@ -11,8 +11,6 @@ const SORT_LABELS: Record<SortOption, string> = {
   price_desc: "Price: high to low",
   newest: "Newest",
 };
-
-const VENDOR_VISIBLE_LIMIT = 12;
 
 interface FilterPanelProps {
   state: SearchState;
@@ -27,24 +25,8 @@ export function FilterPanel({
   onPatch,
   onReset,
 }: FilterPanelProps): React.ReactElement {
-  const [vendorFilter, setVendorFilter] = useState("");
-
-  const vendors = facets?.vendors;
-  const visibleVendors = useMemo(() => {
-    const all = vendors ?? [];
-    const needle = vendorFilter.trim().toLowerCase();
-    const matched = needle
-      ? all.filter((v) => v.value.toLowerCase().includes(needle))
-      : all;
-    return matched.slice(0, VENDOR_VISIBLE_LIMIT);
-  }, [vendors, vendorFilter]);
-
-  const toggleVendor = (vendor: string): void => {
-    const next = state.vendors.includes(vendor)
-      ? state.vendors.filter((v) => v !== vendor)
-      : [...state.vendors, vendor];
-    onPatch({ vendors: next });
-  };
+  const { vendorFilter, setVendorFilter, visibleVendors, toggleVendor } =
+    useFilterPanel({ vendors: state.vendors, facets, onPatch });
 
   return (
     <aside className="space-y-6 rounded-lg border border-gray-200 bg-white p-5">
