@@ -1,4 +1,4 @@
-import type { Product } from "@/lib/data/types";
+import type { Product } from "@/lib/data";
 
 export function formatPriceRange(product: Product): string {
   const formatter = new Intl.NumberFormat("en-GB", {

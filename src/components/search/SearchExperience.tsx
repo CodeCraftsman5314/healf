@@ -2,21 +2,18 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useProducts } from "@/hooks/useProducts";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useProducts, useDebounce } from "@/hooks";
 import {
   DEFAULT_SEARCH_STATE,
   searchStateFromParams,
   searchStateToQueryString,
   type SearchState,
-} from "@/lib/search/url";
+} from "@/lib/search";
 import { SearchBar } from "./SearchBar";
 import { FilterPanel } from "./FilterPanel";
 import { ResultsGrid } from "./ResultsGrid";
 import { Pagination } from "./Pagination";
-import { ResultsSkeleton } from "@/components/states/ResultsSkeleton";
-import { EmptyState } from "@/components/states/EmptyState";
-import { ErrorState } from "@/components/states/ErrorState";
+import { ResultsSkeleton, EmptyState, ErrorState } from "@/components/states";
 
 const SEARCH_DEBOUNCE_MS = 300;
 

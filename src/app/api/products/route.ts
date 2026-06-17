@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getCatalog } from "@/lib/data/loader";
-import { parseProductQuery } from "@/lib/api/schema";
-import { queryProducts } from "@/lib/search/query";
-import type {
-  ApiErrorResponse,
-  ProductsResponse,
-} from "@/lib/api/contract";
+import { getCatalog } from "@/lib/data";
+import { queryProducts } from "@/lib/search";
+import {
+  parseProductQuery,
+  type ApiErrorResponse,
+  type ProductsResponse,
+} from "@/lib/api";
 
 
  // force Node runtime as the loader reads from the file system

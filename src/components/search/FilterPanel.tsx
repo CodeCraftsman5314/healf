@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Facets } from "@/lib/api/contract";
-import type { SortOption } from "@/lib/search/query";
-import type { SearchState } from "@/lib/search/url";
+import type { Facets } from "@/lib/api";
+import type { SortOption, SearchState } from "@/lib/search";
 
 // labels for the sort options
 const SORT_LABELS: Record<SortOption, string> = {

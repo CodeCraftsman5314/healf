@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SORT_OPTIONS, type QueryParams } from "@/lib/search/query";
+import { SORT_OPTIONS, type QueryParams } from "@/lib/search";
 
 const MAX_PAGE_SIZE = 100;
 const DEFAULT_PAGE_SIZE = 20;

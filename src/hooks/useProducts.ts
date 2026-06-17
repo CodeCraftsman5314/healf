@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type {
-  ApiErrorResponse,
-  ProductsResponse,
-} from "@/lib/api/contract";
+import type { ApiErrorResponse, ProductsResponse } from "@/lib/api";
 
 interface UseProductsState {
   data: ProductsResponse | null;

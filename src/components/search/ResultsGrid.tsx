@@ -1,4 +1,4 @@
-import type { Product } from "@/lib/data/types";
+import type { Product } from "@/lib/data";
 import { ProductCard } from "./ProductCard";
 
 // product cards

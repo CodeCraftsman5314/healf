@@ -1,6 +1,6 @@
 "use client";
 
-import type { PaginationMeta } from "@/lib/api/contract";
+import type { PaginationMeta } from "@/lib/api";
 
 // this is a page-based pagination control to shows prev/next and page
 // numbers around the current page

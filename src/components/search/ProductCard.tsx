@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import type { Product } from "@/lib/data/types";
+import type { Product } from "@/lib/data";
 import { formatPriceRange } from "@/lib/format";
 
 // we use a plain <img> (with lazy loading) rather than next/image

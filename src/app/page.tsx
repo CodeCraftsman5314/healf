@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { SearchExperience } from "@/components/search/SearchExperience";
+import { SearchExperience } from "@/components/search";
 
 export default function HomePage(): React.ReactElement {
   return (

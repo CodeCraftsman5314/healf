@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseProductQuery } from "@/lib/api/schema";
+import { parseProductQuery } from "@/lib/api";
 
 function sp(query: string): URLSearchParams {
   return new URLSearchParams(query);

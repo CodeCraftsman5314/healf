@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryProducts, type QueryParams } from "@/lib/search/query";
+import { queryProducts, type QueryParams } from "@/lib/search";
 import { products } from "./fixtures";
 
 function params(overrides: Partial<QueryParams> = {}): QueryParams {

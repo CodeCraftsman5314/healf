@@ -1,4 +1,4 @@
-import type { Product } from "@/lib/data/types";
+import type { Product } from "@/lib/data";
 
 export type SortOption = "relevance" | "price_asc" | "price_desc" | "newest";
 

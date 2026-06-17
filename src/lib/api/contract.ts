@@ -1,5 +1,5 @@
-import type { Product } from "@/lib/data/types";
-import type { SortOption } from "@/lib/search/query";
+import type { Product } from "@/lib/data";
+import type { SortOption } from "@/lib/search";
 
 export interface PaginationMeta {
   page: number;
