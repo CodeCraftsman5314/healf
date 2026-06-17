@@ -254,6 +254,11 @@ relevance model on real-scale data before committing to OpenSearch/Typesense.
 
 ## Project structure
 
+Each multi-file folder has an `index.ts` barrel, and cross-folder imports go
+through it (`@/lib/data`, `@/hooks`, `@/components/states`, and so on). Imports
+within a folder stay direct (e.g. `SearchExperience` imports `./SearchBar`), so a
+folder never imports its own barrel and there are no circular dependencies.
+
 ```
 data/products.csv               Provided Shopify export (data source)
 src/
@@ -261,14 +266,21 @@ src/
     page.tsx                     Server shell, renders the client container
     api/products/route.ts        The one API endpoint (thin adapter)
   lib/
-    data/{types,normalize,loader}.ts   Parse + normalise + memoise (data layer)
-    search/{query,url}.ts        Pure query engine + URL/state mapping
-    api/{schema,contract}.ts     zod validation + public response types
+    data/                        Parse + normalise + memoise (data layer)
+      {types,normalize,loader}.ts
+      index.ts                   barrel
+    search/                      Pure query engine + URL/state mapping
+      {query,url}.ts
+      index.ts                   barrel
+    api/                         zod validation + public response types
+      {schema,contract}.ts
+      index.ts                   barrel
     format.ts                    Currency formatting
   components/
     search/                      SearchExperience, SearchBar, FilterPanel,
-                                 ResultsGrid, ProductCard, Pagination
-    states/                      ResultsSkeleton, EmptyState, ErrorState
-  hooks/                         useProducts (fetch + abort), useDebounce
+                                 ResultsGrid, ProductCard, Pagination (+ index.ts)
+    states/                      ResultsSkeleton, EmptyState, ErrorState (+ index.ts)
+    index.ts                     barrel (re-exports search + states)
+  hooks/                         useProducts (fetch + abort), useDebounce (+ index.ts)
 tests/                           search.test.ts, schema.test.ts (25 tests)
 ```
